@@ -1,0 +1,273 @@
+{
+  "project_name": "FedSCADA-Zero",
+  "project_title": "Privacy-Preserving Zero-Day Attack Detection in SCADA / ICS Networks",
+  "experiment_timestamp": "2026-12-07T10:23:38.962976",
+  "random_seed": 42,
+  "dataset": {
+    "name": "Edge-IIoTset",
+    "version": "scaled_numeric_v2",
+    "feature_count": 44,
+    "total_samples": 2219201,
+    "train_samples_benign_only": 1130950,
+    "validation_samples_benign_only": 242346,
+    "test_partition": {
+      "total_test_samples": 845905,
+      "test_benign": 242347,
+      "test_attack": 603558
+    }
+  },
+  "federated_configuration": {
+    "client_count": 5,
+    "algorithms": [
+      "Centralized Autoencoder",
+      "IID FedAvg",
+      "Non-IID FedAvg",
+      "Non-IID FedProx (\u03bc=0.001)"
+    ],
+    "communication_rounds": 30,
+    "local_epochs_per_round": 1,
+    "batch_size": 1024,
+    "learning_rate": 0.001
+  },
+  "model_architecture": {
+    "type": "Symmetric Deep Autoencoder",
+    "layer_dimensions": [
+      44,
+      32,
+      16,
+      32,
+      44
+    ],
+    "trainable_parameters": 3964,
+    "loss_function": "Mean Squared Error (MSE)"
+  },
+  "threshold_calibration": {
+    "method": "tau = Percentile_p({ MSE(x_i, f(x_i)) : x_i in D_val_benign })",
+    "percentile": 99.0,
+    "validation_samples": 242346,
+    "test_data_accessed": false,
+    "model_thresholds": {
+      "Centralized Autoencoder": 6.017543364578144e-06,
+      "IID Federated FedAvg": 0.00020487719521042883,
+      "Non-IID FedAvg Recovery": 0.09072094149887562,
+      "Non-IID FedProx (\u03bc=0.001)": 0.09576181434094906
+    }
+  },
+  "evaluation_metrics": {
+    "full_test_benchmarks_845905": [
+      {
+        "Model": "Centralized Autoencoder",
+        "Type": "Centralized Baseline",
+        "Threshold": 6.0175e-06,
+        "Accuracy": 0.7327,
+        "Precision": 0.9938,
+        "Recall": 0.6293,
+        "F1-Score": 0.7706,
+        "ROC-AUC": 0.6305,
+        "PR-AUC": 0.8916,
+        "TN": 239973,
+        "FP": 2374,
+        "FN": 223763,
+        "TP": 379795,
+        "Total Test": 845905,
+        "Privacy": "Centralized (Raw data pooled)",
+        "Training Strategy": "Single Cloud Server",
+        "Rounds": "N/A (15 Epochs)",
+        "Notes": "Theoretical upper-bound baseline on centrally pooled benign telemetry."
+      },
+      {
+        "Model": "IID Federated FedAvg",
+        "Type": "Federated IID",
+        "Threshold": 0.00020488,
+        "Accuracy": 0.7217,
+        "Precision": 0.9936,
+        "Recall": 0.6139,
+        "F1-Score": 0.7589,
+        "ROC-AUC": 0.8469,
+        "PR-AUC": 0.945,
+        "TN": 239962,
+        "FP": 2385,
+        "FN": 233031,
+        "TP": 370527,
+        "Total Test": 845905,
+        "Privacy": "Data Locality Preserved (Weights only; DP/SecAgg not implemented)",
+        "Training Strategy": "FedAvg Across 5 Clients",
+        "Rounds": "30 Rounds",
+        "Notes": "Collaborative model trained on uniform benign partitions with zero raw data transfer."
+      },
+      {
+        "Model": "Non-IID FedAvg Recovery",
+        "Type": "Federated Non-IID (Genuine 30-Round)",
+        "Threshold": 0.09072094,
+        "Accuracy": 0.2873,
+        "Precision": 0.7024,
+        "Recall": 0.002,
+        "F1-Score": 0.004,
+        "ROC-AUC": 0.5003,
+        "PR-AUC": 0.7134,
+        "TN": 241833,
+        "FP": 514,
+        "FN": 602345,
+        "TP": 1213,
+        "Total Test": 845905,
+        "Privacy": "Data Locality Preserved (Weights only; DP/SecAgg not implemented)",
+        "Training Strategy": "Genuine FedAvg Across 5 Non-IID Partitions (MiniBatchKMeans k=5)",
+        "Rounds": "30 Rounds",
+        "Notes": "Genuine 30-round Non-IID FedAvg showing severe client-drift degradation compared to IID FedAvg."
+      }
+    ],
+    "fedprox_demo_eval": {
+      "iid_fedavg": {
+        "accuracy": 0.831,
+        "precision": 0.988201,
+        "recall": 0.67,
+        "f1_score": 0.79857,
+        "fpr": 0.008,
+        "roc_auc": 0.962936,
+        "pr_auc": 0.961339,
+        "mean_eval_mse": 0.048201
+      },
+      "noniid_fedavg": {
+        "accuracy": 0.74,
+        "precision": 0.98,
+        "recall": 0.49,
+        "f1_score": 0.653333,
+        "fpr": 0.01,
+        "roc_auc": 0.91366,
+        "pr_auc": 0.922102,
+        "mean_eval_mse": 0.064714
+      },
+      "noniid_fedprox_0.001": {
+        "accuracy": 0.73,
+        "precision": 0.987288,
+        "recall": 0.466,
+        "f1_score": 0.633152,
+        "fpr": 0.006,
+        "roc_auc": 0.918524,
+        "pr_auc": 0.924067,
+        "mean_eval_mse": 0.063008
+      },
+      "noniid_fedprox_0.01": {
+        "accuracy": 0.732,
+        "precision": 0.979339,
+        "recall": 0.474,
+        "f1_score": 0.638814,
+        "fpr": 0.01,
+        "roc_auc": 0.916616,
+        "pr_auc": 0.92297,
+        "mean_eval_mse": 0.065348
+      },
+      "noniid_fedprox_0.1": {
+        "accuracy": 0.721,
+        "precision": 0.978355,
+        "recall": 0.452,
+        "f1_score": 0.618331,
+        "fpr": 0.01,
+        "roc_auc": 0.907396,
+        "pr_auc": 0.911696,
+        "mean_eval_mse": 0.070156
+      }
+    }
+  },
+  "communication_measurements": [
+    {
+      "Algorithm": "IID FedAvg",
+      "Partition": "IID",
+      "Mu": 0.0,
+      "Clients": 5,
+      "Rounds": 30,
+      "Local_Epochs": 1,
+      "Model_Parameters": 3964,
+      "Serialized_Model_Bytes": 19085,
+      "Bytes_Uploaded_Per_Client_Per_Round": 19149.0,
+      "Bytes_Downloaded_Per_Client_Per_Round": 19085.0,
+      "Avg_Bytes_Per_Round": 191170.0,
+      "Total_Uploaded_Bytes": 2872350,
+      "Total_Downloaded_Bytes": 2862750,
+      "Total_Communication_Bytes": 5735100,
+      "Total_Communication_MB": 5.469418,
+      "Total_Training_Time_Sec": 2856.5071,
+      "Avg_Client_Train_Time_Per_Round_Sec": 95.1822,
+      "Server_Aggregation_Time_Sec": 0.088264,
+      "Avg_Round_Time_Sec": 95.2169,
+      "CPU_Time_Sec": 192.8125,
+      "CPU_Usage_Pct": 6.75,
+      "Peak_Memory_MB": 84.6,
+      "Timestamp": "2026-12-06T22:14:07.334137",
+      "Eval_ROC_AUC": 0.962936,
+      "Eval_Accuracy": 0.831,
+      "Eval_F1": 0.79857
+    },
+    {
+      "Algorithm": "Non-IID FedAvg",
+      "Partition": "NONIID",
+      "Mu": 0.0,
+      "Clients": 5,
+      "Rounds": 30,
+      "Local_Epochs": 1,
+      "Model_Parameters": 3964,
+      "Serialized_Model_Bytes": 19085,
+      "Bytes_Uploaded_Per_Client_Per_Round": 19149.0,
+      "Bytes_Downloaded_Per_Client_Per_Round": 19085.0,
+      "Avg_Bytes_Per_Round": 191170.0,
+      "Total_Uploaded_Bytes": 2872350,
+      "Total_Downloaded_Bytes": 2862750,
+      "Total_Communication_Bytes": 5735100,
+      "Total_Communication_MB": 5.469418,
+      "Total_Training_Time_Sec": 79.7901,
+      "Avg_Client_Train_Time_Per_Round_Sec": 2.6267,
+      "Server_Aggregation_Time_Sec": 0.089269,
+      "Avg_Round_Time_Sec": 2.6597,
+      "CPU_Time_Sec": 203.2031,
+      "CPU_Usage_Pct": 254.67,
+      "Peak_Memory_MB": 11.945,
+      "Timestamp": "2026-12-06T22:15:27.312161",
+      "Eval_ROC_AUC": 0.91366,
+      "Eval_Accuracy": 0.74,
+      "Eval_F1": 0.653333
+    },
+    {
+      "Algorithm": "Non-IID FedProx (\u03bc=0.001)",
+      "Partition": "NONIID",
+      "Mu": 0.001,
+      "Clients": 5,
+      "Rounds": 30,
+      "Local_Epochs": 1,
+      "Model_Parameters": 3964,
+      "Serialized_Model_Bytes": 19085,
+      "Bytes_Uploaded_Per_Client_Per_Round": 19149.0,
+      "Bytes_Downloaded_Per_Client_Per_Round": 19085.0,
+      "Avg_Bytes_Per_Round": 191170.0,
+      "Total_Uploaded_Bytes": 2872350,
+      "Total_Downloaded_Bytes": 2862750,
+      "Total_Communication_Bytes": 5735100,
+      "Total_Communication_MB": 5.469418,
+      "Total_Training_Time_Sec": 53.2757,
+      "Avg_Client_Train_Time_Per_Round_Sec": 1.7546,
+      "Server_Aggregation_Time_Sec": 0.052069,
+      "Avg_Round_Time_Sec": 1.7759,
+      "CPU_Time_Sec": 167.7188,
+      "CPU_Usage_Pct": 314.81,
+      "Peak_Memory_MB": 11.936,
+      "Timestamp": "2026-12-06T22:16:20.668032",
+      "Eval_ROC_AUC": 0.918524,
+      "Eval_Accuracy": 0.73,
+      "Eval_F1": 0.633152
+    }
+  ],
+  "robustness_noise_levels": [
+    "0% (Clean)",
+    "1% Noise",
+    "5% Noise",
+    "10% Noise"
+  ],
+  "robustness_record_count": 16,
+  "zeroday_families_evaluated": [],
+  "privacy_status": {
+    "Local Raw Data Isolation (On-Device Training)": "Implemented",
+    "Model Parameter Update Exchange Only (state_dict + n_k)": "Implemented",
+    "Secure Aggregation (Cryptographic Masking / MPC)": "Not Implemented (Future Work)",
+    "Differential Privacy in Baseline FedAvg / FedProx": "Not Implemented",
+    "Optional Client-Level DP-FedAvg + RDP Accountant": "Implemented (Optional Experiment)"
+  }
+}

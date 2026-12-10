@@ -1,0 +1,10 @@
+{
+    "validation_records": 100,
+    "validation_labels": "benign_only",
+    "error_metric": "per_record_mean_squared_error",
+    "threshold_method": "99th_percentile",
+    "percentile": 99.0,
+    "threshold": 0.21845707297325134,
+    "validation_false_positive_rate": 0.01,
+    "test_data_accessed": false
+}

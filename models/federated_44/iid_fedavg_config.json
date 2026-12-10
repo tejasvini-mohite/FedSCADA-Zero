@@ -1,0 +1,52 @@
+{
+    "experiment": "IID Federated Learning - FedAvg",
+    "architecture": {
+        "input_features": 44,
+        "encoder_units": [
+            32,
+            16
+        ],
+        "decoder_units": [
+            32,
+            44
+        ],
+        "activations": [
+            "relu",
+            "relu",
+            "relu",
+            "linear"
+        ],
+        "trainable_parameters": 3964
+    },
+    "federated_settings": {
+        "algorithm": "FedAvg",
+        "num_clients": 5,
+        "client_participation": 1.0,
+        "communication_rounds": 30,
+        "local_epochs": 1,
+        "aggregation": "sample_count_weighted_average",
+        "execution": "sequential"
+    },
+    "training_settings": {
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 1024,
+        "loss": "mean_squared_error",
+        "shuffle": true,
+        "random_seed": 42
+    },
+    "initialization": {
+        "method": "fresh_random_initialization",
+        "centralized_weights_used": false
+    },
+    "validation": {
+        "dataset": "benign_validation_only",
+        "monitor_each_round": true,
+        "test_data_used_during_training": false
+    },
+    "checkpointing": {
+        "save_global_model_each_round": true,
+        "save_round_history": true
+    },
+    "created_at": "2026-11-11T07:31:15.485737"
+}

@@ -1,0 +1,178 @@
+"""
+Model Loader and Anomaly Detection Inference Engine.
+Loads trained Autoencoders directly from .keras archives using H5/NumPy,
+validates uploaded CSVs for exact 44-feature schema, and executes real-time inference.
+"""
+import io
+import time
+import zipfile
+from pathlib import Path
+from typing import Dict, List, Tuple, Any
+
+import h5py
+import numpy as np
+import pandas as pd
+
+from dashboard.config.app_config import FEATURE_COLUMNS_44, MODEL_CONFIGS
+
+
+class AutoencoderModel:
+    """Lightweight, ultra-fast Autoencoder inference engine using extracted weights."""
+
+    def __init__(self, name: str, model_path: Path, threshold: float, description: str):
+        self.name = name
+        self.model_path = model_path
+        self.threshold = threshold
+        self.description = description
+        self.weights: List[Tuple[np.ndarray, np.ndarray]] = []
+        self.input_dim = 44
+        self.total_params = 0
+        self.is_loaded = False
+        self._load_weights()
+
+    def _load_weights(self):
+        """Extracts dense layer weights and biases from the .keras zip archive."""
+        if not Path(self.model_path).exists():
+            raise FileNotFoundError(f"Model file not found at: {self.model_path}")
+
+        with zipfile.ZipFile(self.model_path, "r") as z:
+            weights_bytes = z.read("model.weights.h5")
+            bio = io.BytesIO(weights_bytes)
+            with h5py.File(bio, "r") as h5f:
+                # Find layer names dynamically
+                dense_keys = []
+                for k in h5f["layers"].keys():
+                    if "dense" in k.lower():
+                        dense_keys.append(k)
+                # Sort numerically by layer order
+                def get_order(k):
+                    parts = k.split("_")
+                    if len(parts) == 1:
+                        return 0
+                    try:
+                        return int(parts[1])
+                    except ValueError:
+                        return 0
+                dense_keys.sort(key=get_order)
+
+                total_p = 0
+                for dk in dense_keys:
+                    w = np.array(h5f["layers"][dk]["vars"]["0"], dtype=np.float32)
+                    b = np.array(h5f["layers"][dk]["vars"]["1"], dtype=np.float32)
+                    self.weights.append((w, b))
+                    total_p += w.size + b.size
+
+                self.total_params = total_p
+                self.is_loaded = True
+
+    def forward(self, X: np.ndarray) -> np.ndarray:
+        """Executes forward pass through the Autoencoder."""
+        h = X.astype(np.float32)
+        n_layers = len(self.weights)
+        for i, (w, b) in enumerate(self.weights):
+            h = np.dot(h, w) + b
+            if i < n_layers - 1:
+                # ReLU activation on hidden layers
+                h = np.maximum(0.0, h)
+            # Final output layer uses linear activation
+        return h
+
+    def predict(self, X: np.ndarray) -> Dict[str, Any]:
+        """Runs anomaly detection inference, computes MSE, and compares with threshold."""
+        start_time = time.perf_counter()
+        recon = self.forward(X)
+        mse = np.mean((X - recon) ** 2, axis=1)
+        elapsed_sec = time.perf_counter() - start_time
+
+        is_attack = mse > self.threshold
+        predictions = np.where(is_attack, 1, 0)
+
+        latency_per_sample_us = (elapsed_sec / max(1, len(X))) * 1_000_000
+
+        return {
+            "reconstructed": recon,
+            "reconstruction_errors": mse,
+            "predictions": predictions,
+            "is_attack": is_attack,
+            "threshold": self.threshold,
+            "total_samples": len(X),
+            "normal_count": int(np.sum(~is_attack)),
+            "attack_count": int(np.sum(is_attack)),
+            "attack_rate_pct": float(np.mean(is_attack) * 100),
+            "mean_mse": float(np.mean(mse)),
+            "max_mse": float(np.max(mse)),
+            "min_mse": float(np.min(mse)),
+            "elapsed_seconds": elapsed_sec,
+            "latency_us_per_sample": latency_per_sample_us,
+        }
+
+
+# Cache loaded model instances
+_LOADED_MODELS: Dict[str, AutoencoderModel] = {}
+
+def get_model(model_key: str) -> AutoencoderModel:
+    """Retrieves or loads the specified Autoencoder model."""
+    if model_key not in MODEL_CONFIGS:
+        raise ValueError(f"Unknown model key: {model_key}. Available: {list(MODEL_CONFIGS.keys())}")
+
+    if model_key not in _LOADED_MODELS:
+        cfg = MODEL_CONFIGS[model_key]
+        _LOADED_MODELS[model_key] = AutoencoderModel(
+            name=cfg["name"],
+            model_path=cfg["model_path"],
+            threshold=cfg["threshold"],
+            description=cfg["description"],
+        )
+    return _LOADED_MODELS[model_key]
+
+
+def validate_input_csv(df: pd.DataFrame) -> Tuple[bool, str, np.ndarray]:
+    """
+    Validates that the uploaded CSV contains exactly 44 preprocessed numerical features
+    in the correct order, with finite numbers and no missing values.
+    Returns: (is_valid, error_message, numpy_array)
+    """
+    if df is None or df.empty:
+        return False, "Uploaded CSV file is empty.", np.empty((0, 44))
+
+    # Check column count
+    if df.shape[1] != 44:
+        return (
+            False,
+            f"Invalid column count: The model requires exactly 44 features, but the uploaded CSV contains {df.shape[1]} columns. "
+            f"Please ensure you are uploading already-preprocessed 44-feature SCADA telemetry.",
+            np.empty((0, 44)),
+        )
+
+    # Check exact column names and order
+    actual_cols = list(df.columns)
+    if actual_cols != FEATURE_COLUMNS_44:
+        missing = [c for c in FEATURE_COLUMNS_44 if c not in actual_cols]
+        extra = [c for c in actual_cols if c not in FEATURE_COLUMNS_44]
+        if missing or extra:
+            err = "Feature column mismatch:\n"
+            if missing:
+                err += f"- Missing expected features ({len(missing)}): {', '.join(missing[:5])}...\n"
+            if extra:
+                err += f"- Unexpected features ({len(extra)}): {', '.join(extra[:5])}...\n"
+            return False, err, np.empty((0, 44))
+        else:
+            return (
+                False,
+                "Column order mismatch: Features must match the exact 44-feature canonical order required by the Autoencoder.",
+                np.empty((0, 44)),
+            )
+
+    # Check non-numeric values
+    try:
+        arr = df.to_numpy(dtype=np.float32)
+    except Exception as e:
+        return False, f"Non-numeric data detected: All 44 features must be numeric floats. Error: {str(e)}", np.empty((0, 44))
+
+    # Check NaN or Inf
+    if not np.all(np.isfinite(arr)):
+        nan_count = np.sum(np.isnan(arr))
+        inf_count = np.sum(np.isinf(arr))
+        return False, f"Invalid values detected: Found {nan_count} NaNs and {inf_count} Infs. Input features must be finite numbers.", np.empty((0, 44))
+
+    return True, "", arr

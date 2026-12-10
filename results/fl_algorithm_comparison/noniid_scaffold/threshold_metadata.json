@@ -1,0 +1,19 @@
+{
+    "validation_records": 10000,
+    "validation_labels": "benign_only",
+    "error_metric": "per_record_mean_squared_error",
+    "threshold_method": "99th_percentile_benign_validation",
+    "percentile": 99.0,
+    "threshold": 0.06720326565206051,
+    "validation_false_positive_rate": 0.01,
+    "test_data_accessed": false,
+    "error_summary": {
+        "min": 0.008307917974889278,
+        "median": 0.028942865319550037,
+        "mean": 0.02767779514500871,
+        "std": 0.014887019822711626,
+        "p95": 0.06576629355549812,
+        "p99": 0.06720326565206051,
+        "max": 0.07587101310491562
+    }
+}

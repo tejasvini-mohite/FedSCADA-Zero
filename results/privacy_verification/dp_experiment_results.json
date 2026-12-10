@@ -1,0 +1,425 @@
+{
+  "timestamp": "2026-12-09T21:00:25.042563",
+  "scope_note": "Optional experimental DP-FedAvg run evaluated separately from baseline FedAvg and FedProx production models. Baseline models do NOT use DP or Secure Aggregation.",
+  "baseline_protection_status": {
+    "Local Raw Data Isolation (On-Device Training)": "Implemented",
+    "Model Parameter Update Exchange Only (state_dict + n_k)": "Implemented",
+    "Secure Aggregation (Cryptographic Masking / MPC)": "Not Implemented (Future Work)",
+    "Differential Privacy in Baseline FedAvg / FedProx": "Not Implemented",
+    "Optional Client-Level DP-FedAvg + RDP Accountant": "Implemented (Optional Experiment)"
+  },
+  "runs": [
+    {
+      "label": "FedAvg (Clipped, \u03c3=0.0, Non-Private)",
+      "config": {
+        "num_clients": 5,
+        "rounds": 10,
+        "local_epochs": 1,
+        "clip_norm": 1.0,
+        "noise_multiplier": 0.0,
+        "delta": 1e-05,
+        "seed": 42
+      },
+      "privacy_accounting": {
+        "epsilon": null,
+        "delta": 1e-05,
+        "optimal_alpha": null
+      },
+      "final_val_mse": 0.09810378402471542,
+      "utility_metrics": {
+        "threshold_percentile": 99.0,
+        "threshold": 0.19350434839725494,
+        "eval_samples": 1000,
+        "accuracy": 0.776,
+        "precision": 1.0,
+        "recall": 0.552,
+        "f1_score": 0.711340206185567,
+        "roc_auc": 0.8709199999999999,
+        "fpr": 0.0,
+        "tn": 500,
+        "fp": 0,
+        "fn": 224,
+        "tp": 276
+      },
+      "all_payload_audits_passed": true,
+      "round_history": [
+        {
+          "round": 1,
+          "mean_client_loss": 0.12747958624362948,
+          "val_mse": 0.12014580518007278,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.0763473268557843,
+          "max_pre_clip_norm": 0.07741909635605916,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.0
+        },
+        {
+          "round": 2,
+          "mean_client_loss": 0.12496032452583314,
+          "val_mse": 0.11775439232587814,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.07700596870791623,
+          "max_pre_clip_norm": 0.0776738604285795,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.0
+        },
+        {
+          "round": 3,
+          "mean_client_loss": 0.1225290936231613,
+          "val_mse": 0.11538691818714142,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.07700450087706574,
+          "max_pre_clip_norm": 0.07832230123723398,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.0
+        },
+        {
+          "round": 4,
+          "mean_client_loss": 0.12009038132429124,
+          "val_mse": 0.11302182078361511,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.07647932749013614,
+          "max_pre_clip_norm": 0.07771929235794538,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.0
+        },
+        {
+          "round": 5,
+          "mean_client_loss": 0.11765179699659348,
+          "val_mse": 0.1106838583946228,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.07576268771886899,
+          "max_pre_clip_norm": 0.07759764613296227,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.0
+        },
+        {
+          "round": 6,
+          "mean_client_loss": 0.1152184965610504,
+          "val_mse": 0.10830938071012497,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.07628933416895992,
+          "max_pre_clip_norm": 0.07681014938844494,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.0
+        },
+        {
+          "round": 7,
+          "mean_client_loss": 0.11271628201007844,
+          "val_mse": 0.10587006062269211,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.07638783883229723,
+          "max_pre_clip_norm": 0.07681425373123217,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.0
+        },
+        {
+          "round": 8,
+          "mean_client_loss": 0.11016144889593124,
+          "val_mse": 0.10338326543569565,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.07588482917413189,
+          "max_pre_clip_norm": 0.07695540572885748,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.0
+        },
+        {
+          "round": 9,
+          "mean_client_loss": 0.10754678165912628,
+          "val_mse": 0.10079481452703476,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.07576407064028406,
+          "max_pre_clip_norm": 0.07632864916202596,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.0
+        },
+        {
+          "round": 10,
+          "mean_client_loss": 0.10477160859107973,
+          "val_mse": 0.09810378402471542,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.07605713287178476,
+          "max_pre_clip_norm": 0.07727431314109304,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.0
+        }
+      ]
+    },
+    {
+      "label": "DP-FedAvg (C=1.0, \u03c3=1.0)",
+      "config": {
+        "num_clients": 5,
+        "rounds": 10,
+        "local_epochs": 1,
+        "clip_norm": 1.0,
+        "noise_multiplier": 1.0,
+        "delta": 1e-05,
+        "seed": 42
+      },
+      "privacy_accounting": {
+        "epsilon": 20.174271293851465,
+        "delta": 1e-05,
+        "optimal_alpha": 2.5174271293851467,
+        "sampling_rate_q": 1.0,
+        "accountant": "Exact RDP Accountant (Mironov 2017, Proposition 3, q=1.0)"
+      },
+      "final_val_mse": 257.7188720703125,
+      "utility_metrics": {
+        "threshold_percentile": 99.0,
+        "threshold": 475.8101501464844,
+        "eval_samples": 1000,
+        "accuracy": 0.646,
+        "precision": 0.7401315789473685,
+        "recall": 0.45,
+        "f1_score": 0.5597014925373134,
+        "roc_auc": 0.6861999999999999,
+        "fpr": 0.158,
+        "tn": 421,
+        "fp": 79,
+        "fn": 275,
+        "tp": 225
+      },
+      "all_payload_audits_passed": true,
+      "round_history": [
+        {
+          "round": 1,
+          "mean_client_loss": 0.12747958624362948,
+          "val_mse": 0.6868644952774048,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.0763473268557843,
+          "max_pre_clip_norm": 0.07741909635605916,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.2
+        },
+        {
+          "round": 2,
+          "mean_client_loss": 0.6644387216567994,
+          "val_mse": 3.998920440673828,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.09218473466443869,
+          "max_pre_clip_norm": 0.09429704580844868,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.2
+        },
+        {
+          "round": 3,
+          "mean_client_loss": 3.935448959350586,
+          "val_mse": 6.217998504638672,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.08745280662460567,
+          "max_pre_clip_norm": 0.0927967628061615,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.2
+        },
+        {
+          "round": 4,
+          "mean_client_loss": 6.03664468383789,
+          "val_mse": 17.68163299560547,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.09556690527778765,
+          "max_pre_clip_norm": 0.0964131897500184,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.2
+        },
+        {
+          "round": 5,
+          "mean_client_loss": 17.829229217529296,
+          "val_mse": 28.98381233215332,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.0994396853917989,
+          "max_pre_clip_norm": 0.10168683100639649,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.2
+        },
+        {
+          "round": 6,
+          "mean_client_loss": 28.807707061767577,
+          "val_mse": 45.987884521484375,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.09690258582344055,
+          "max_pre_clip_norm": 0.09813864111128322,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.2
+        },
+        {
+          "round": 7,
+          "mean_client_loss": 47.96318518066406,
+          "val_mse": 75.29952239990234,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.10295339516458013,
+          "max_pre_clip_norm": 0.10367690389068461,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.2
+        },
+        {
+          "round": 8,
+          "mean_client_loss": 78.17469396972656,
+          "val_mse": 165.9041290283203,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.09927181098254226,
+          "max_pre_clip_norm": 0.10179279368157265,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.2
+        },
+        {
+          "round": 9,
+          "mean_client_loss": 181.16679052734375,
+          "val_mse": 171.3578643798828,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.0985316993055167,
+          "max_pre_clip_norm": 0.09904360443555166,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.2
+        },
+        {
+          "round": 10,
+          "mean_client_loss": 194.30841674804688,
+          "val_mse": 257.7188720703125,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.09803584734965379,
+          "max_pre_clip_norm": 0.09953670719523453,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.2
+        }
+      ]
+    },
+    {
+      "label": "DP-FedAvg (C=1.0, \u03c3=2.0)",
+      "config": {
+        "num_clients": 5,
+        "rounds": 10,
+        "local_epochs": 1,
+        "clip_norm": 1.0,
+        "noise_multiplier": 2.0,
+        "delta": 1e-05,
+        "seed": 42
+      },
+      "privacy_accounting": {
+        "epsilon": 8.837135646925733,
+        "delta": 1e-05,
+        "optimal_alpha": 4.034854258770293,
+        "sampling_rate_q": 1.0,
+        "accountant": "Exact RDP Accountant (Mironov 2017, Proposition 3, q=1.0)"
+      },
+      "final_val_mse": 62847.08203125,
+      "utility_metrics": {
+        "threshold_percentile": 99.0,
+        "threshold": 109530.6953125,
+        "eval_samples": 1000,
+        "accuracy": 0.667,
+        "precision": 0.7507507507507507,
+        "recall": 0.5,
+        "f1_score": 0.6002400960384153,
+        "roc_auc": 0.6708480000000001,
+        "fpr": 0.166,
+        "tn": 417,
+        "fp": 83,
+        "fn": 250,
+        "tp": 250
+      },
+      "all_payload_audits_passed": true,
+      "round_history": [
+        {
+          "round": 1,
+          "mean_client_loss": 0.12747958624362948,
+          "val_mse": 52.794342041015625,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.0763473268557843,
+          "max_pre_clip_norm": 0.07741909635605916,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.4
+        },
+        {
+          "round": 2,
+          "mean_client_loss": 52.32602633666992,
+          "val_mse": 494.3923034667969,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.08951054501188141,
+          "max_pre_clip_norm": 0.09200540243022894,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.4
+        },
+        {
+          "round": 3,
+          "mean_client_loss": 500.97660205078125,
+          "val_mse": 896.4922485351562,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.08717050689236916,
+          "max_pre_clip_norm": 0.08944593065781713,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.4
+        },
+        {
+          "round": 4,
+          "mean_client_loss": 862.8054594726561,
+          "val_mse": 3134.90771484375,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.0940578306519207,
+          "max_pre_clip_norm": 0.09478570738720397,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.4
+        },
+        {
+          "round": 5,
+          "mean_client_loss": 3212.95665234375,
+          "val_mse": 7171.3701171875,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.100667336077407,
+          "max_pre_clip_norm": 0.10286675363784448,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.4
+        },
+        {
+          "round": 6,
+          "mean_client_loss": 7206.9953867187505,
+          "val_mse": 12650.513671875,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.09934005604689125,
+          "max_pre_clip_norm": 0.09998211374298184,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.4
+        },
+        {
+          "round": 7,
+          "mean_client_loss": 13827.3837265625,
+          "val_mse": 18903.06640625,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.10269423491199145,
+          "max_pre_clip_norm": 0.10368003095653913,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.4
+        },
+        {
+          "round": 8,
+          "mean_client_loss": 20269.18259375,
+          "val_mse": 43538.54296875,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.10163560304097238,
+          "max_pre_clip_norm": 0.10346448778526654,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.4
+        },
+        {
+          "round": 9,
+          "mean_client_loss": 49217.29146875,
+          "val_mse": 42582.41015625,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.10067028736809755,
+          "max_pre_clip_norm": 0.10139809036457229,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.4
+        },
+        {
+          "round": 10,
+          "mean_client_loss": 51822.16378125,
+          "val_mse": 62847.08203125,
+          "audits_passed": true,
+          "mean_pre_clip_norm": 0.09897895633363656,
+          "max_pre_clip_norm": 0.10051536502149377,
+          "clipped_fraction": 0.0,
+          "noise_std_per_param": 0.4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "generated_at": "2026-12-08T15:06:22.288961",
+  "random_seed": 42,
+  "feature_counts": {
+    "original_edge_iiotset_columns": 63,
+    "original_features_excluding_2_labels": 61,
+    "legacy_baseline_features": 90,
+    "legacy_enhanced_features": 92,
+    "raw_numeric_intermediate_features": 50,
+    "canonical_model_features": 44,
+    "constant_benign_features": 9,
+    "variable_features": 35
+  },
+  "missing_values": {
+    "raw_numeric_train_nan": 1274,
+    "raw_numeric_train_nan_column": "dns.qry.name.len (1,274; imputed with training median 0.0)",
+    "raw_numeric_val_nan": 287,
+    "raw_numeric_val_nan_column": "dns.qry.name.len (287; imputed with training median 0.0)",
+    "raw_numeric_test_nan": 0,
+    "processed_train_44_nan": 0,
+    "processed_val_44_nan": 0,
+    "processed_test_44_nan": 0,
+    "all_processed_inputs_finite": true
+  },
+  "legacy_test_inconsistencies": {
+    "status": "UNRESOLVED",
+    "feature_pair_1_44_diff_count": 38093,
+    "feature_pair_1_44_observed_values": {
+      "col1": 1.0,
+      "col44": 0.0
+    },
+    "feature_pair_1_44_note": "Both matched tcp.connection.rst on a 10k training sample; root cause of 38,093 attack-only test differences cannot be established without the original raw CSV and 90-col extraction script.",
+    "feature_pair_50_55_diff_count": 227,
+    "feature_pair_50_55_observed_values": {
+      "col50": 0.0,
+      "col55": 1.0
+    },
+    "feature_pair_50_55_note": "Duplicate group differing exclusively on 227 MITM attack rows; root cause cannot be established without the original raw CSV and 90-col extraction script."
+  },
+  "infinite_values": {
+    "raw_numeric_train_inf": 0,
+    "raw_numeric_val_inf": 0,
+    "raw_numeric_test_inf": 0,
+    "processed_train_44_inf": 0,
+    "processed_val_44_inf": 0,
+    "processed_test_44_inf": 0
+  },
+  "duplicate_columns": {
+    "canonical_44_duplicate_column_names": 0,
+    "canonical_44_zero_variance_train_columns": [
+      "icmp.seq_le",
+      "icmp.transmit_timestamp",
+      "icmp.unused",
+      "http.content_length",
+      "http.response",
+      "http.tls_port",
+      "dns.qry.name.len",
+      "dns.qry.type",
+      "mqtt.msg_decoded_as"
+    ],
+    "legacy_90_duplicate_groups_count": 11,
+    "legacy_90_groups_differing_in_test": [
+      [
+        1,
+        44
+      ],
+      [
+        50,
+        55
+      ]
+    ]
+  },
+  "correlation_findings": {
+    "threshold_abs_r": 0.95,
+    "high_correlation_pairs_in_train_44": [
+      {
+        "feature_a": "arp.opcode",
+        "feature_b": "arp.hw.size",
+        "pearson_r": 0.985319709449026
+      },
+      {
+        "feature_a": "tcp.ack_raw",
+        "feature_b": "tcp.flags.ack",
+        "pearson_r": 0.9943572195757765
+      },
+      {
+        "feature_a": "mqtt.conflag.cleansess",
+        "feature_b": "mqtt.conflags",
+        "pearson_r": 1.0
+      },
+      {
+        "feature_a": "mqtt.conflag.cleansess",
+        "feature_b": "mqtt.proto_len",
+        "pearson_r": 1.0
+      },
+      {
+        "feature_a": "mqtt.conflag.cleansess",
+        "feature_b": "mqtt.ver",
+        "pearson_r": 1.0
+      },
+      {
+        "feature_a": "mqtt.conflags",
+        "feature_b": "mqtt.proto_len",
+        "pearson_r": 1.0
+      },
+      {
+        "feature_a": "mqtt.conflags",
+        "feature_b": "mqtt.ver",
+        "pearson_r": 1.0
+      },
+      {
+        "feature_a": "mqtt.hdrflags",
+        "feature_b": "mqtt.msgtype",
+        "pearson_r": 0.9668295395044623
+      },
+      {
+        "feature_a": "mqtt.proto_len",
+        "feature_b": "mqtt.ver",
+        "pearson_r": 1.0
+      },
+      {
+        "feature_a": "mbtcp.len",
+        "feature_b": "mbtcp.trans_id",
+        "pearson_r": 0.9808193766165099
+      }
+    ],
+    "retention_justification": "Correlated pairs (e.g., mqtt.conflag.cleansess/conflags/proto_len/ver, arp.opcode/hw.size, tcp.ack_raw/flags.ack, mbtcp.len/trans_id) represent distinct protocol fields that co-occur in benign traffic but can diverge under protocol-malformation attacks; all 44 are retained for checkpoint compatibility."
+  },
+  "split_and_label_checks": {
+    "train_shape": [
+      1130950,
+      44
+    ],
+    "val_shape": [
+      242346,
+      44
+    ],
+    "test_shape": [
+      845905,
+      44
+    ],
+    "train_benign_only": true,
+    "val_benign_only": true,
+    "train_val_index_overlap": 0,
+    "train_test_index_overlap": 0,
+    "val_test_index_overlap": 0,
+    "val_regeneration_max_abs_diff": 1.1920928955078125e-07
+  },
+  "feature_validation_status": "VALIDATED_WITH_DOCUMENTED_LIMITATIONS"
+}

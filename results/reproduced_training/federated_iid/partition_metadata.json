@@ -1,0 +1,18 @@
+{
+    "num_clients": 5,
+    "total_samples": 400,
+    "client_sizes": [
+        80,
+        80,
+        80,
+        80,
+        80
+    ],
+    "client_proportions": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+    ]
+}

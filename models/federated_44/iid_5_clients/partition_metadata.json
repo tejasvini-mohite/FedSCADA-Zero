@@ -1,0 +1,16 @@
+{
+    "experiment": "IID Federated Learning",
+    "num_clients": 5,
+    "random_seed": 42,
+    "training_records": 1130950,
+    "feature_count": 44,
+    "partition_method": "Random permutation followed by equal array split",
+    "index_reference": "Row positions in preprocessing/scaled_numeric_v2/train_44.npy",
+    "client_sizes": [
+        226190,
+        226190,
+        226190,
+        226190,
+        226190
+    ]
+}

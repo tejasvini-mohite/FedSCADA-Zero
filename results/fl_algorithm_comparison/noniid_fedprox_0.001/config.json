@@ -1,0 +1,14 @@
+{
+    "algorithm": "FedProx",
+    "partition_type": "noniid",
+    "mu": 0.001,
+    "num_clients": 5,
+    "rounds": 15,
+    "local_epochs": 1,
+    "batch_size": 1024,
+    "learning_rate": 0.001,
+    "random_seed": 42,
+    "train_samples": 20000,
+    "val_samples": 10000,
+    "architecture": "44 -> 32 -> 16 -> 32 -> 44 (3,964 parameters)"
+}

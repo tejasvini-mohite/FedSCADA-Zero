@@ -1,0 +1,13 @@
+{
+  "canonical_processed_dir": "preprocessing/scaled_numeric_v2",
+  "train_features": "preprocessing/scaled_numeric_v2/train_44.npy",
+  "train_labels": "preprocessing/scaled_numeric_v2/train_labels.npy",
+  "val_features": "preprocessing/scaled_numeric_v2/val_44.npy",
+  "val_labels": "preprocessing/scaled_numeric_v2/val_labels.npy",
+  "test_features": "preprocessing/scaled_numeric_v2/test_44.npy",
+  "test_labels": "preprocessing/scaled_numeric_v2/test_labels_corrected.npy",
+  "deprecated_misaligned_test_labels": "preprocessing/scaled_numeric_v2/test_labels.npy",
+  "val_regeneration_max_abs_diff": 1.1920928955078125e-07,
+  "train_benign_only": true,
+  "val_benign_only": true
+}

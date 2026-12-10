@@ -1,0 +1,118 @@
+{
+  "strategy": "MiniBatchKMeans",
+  "num_clients": 5,
+  "random_seed": 42,
+  "fit_sample_size": 100000,
+  "total_training_samples": 1130950,
+  "benign_only": true,
+  "overlap_count": 0,
+  "client_stats": [
+    {
+      "client_id": 0,
+      "sample_count": 58135,
+      "proportion": 0.05140368716565719,
+      "overall_feature_mean": 0.2033403068780899,
+      "overall_feature_std": 0.3822515904903412,
+      "top_mean_features": {
+        "mqtt.hdrflags": 1.0,
+        "mqtt.msgtype": 1.0,
+        "tcp.flags": 1.0,
+        "tcp.flags.ack": 1.0,
+        "tcp.connection.fin": 1.0
+      }
+    },
+    {
+      "client_id": 1,
+      "sample_count": 181188,
+      "proportion": 0.16020867412352446,
+      "overall_feature_mean": 0.08970939368009567,
+      "overall_feature_std": 0.2617565095424652,
+      "top_mean_features": {
+        "tcp.checksum": 0.8700098395347595,
+        "tcp.dstport": 0.8435614109039307,
+        "tcp.srcport": 0.7504761815071106,
+        "tcp.connection.rst": 0.6292800903320312,
+        "tcp.flags": 0.42029160261154175
+      }
+    },
+    {
+      "client_id": 2,
+      "sample_count": 655942,
+      "proportion": 0.5799920420885096,
+      "overall_feature_mean": 0.1435105949640274,
+      "overall_feature_std": 0.3249751925468445,
+      "top_mean_features": {
+        "tcp.flags.ack": 1.0,
+        "tcp.ack_raw": 0.9557342529296875,
+        "tcp.checksum": 0.9103533625602722,
+        "tcp.flags": 0.8982484340667725,
+        "tcp.dstport": 0.8492427468299866
+      }
+    },
+    {
+      "client_id": 3,
+      "sample_count": 58105,
+      "proportion": 0.05137716079402273,
+      "overall_feature_mean": 0.25976231694221497,
+      "overall_feature_std": 0.4032970368862152,
+      "top_mean_features": {
+        "mqtt.ver": 1.0,
+        "mqtt.conflags": 1.0,
+        "mqtt.conflag.cleansess": 1.0,
+        "mqtt.proto_len": 1.0,
+        "tcp.flags.ack": 1.0
+      }
+    },
+    {
+      "client_id": 4,
+      "sample_count": 177580,
+      "proportion": 0.15701843582828595,
+      "overall_feature_mean": 0.1737547367811203,
+      "overall_feature_std": 0.35458871722221375,
+      "top_mean_features": {
+        "tcp.flags.ack": 1.0,
+        "tcp.ack_raw": 0.9656710028648376,
+        "tcp.dstport": 0.9387820959091187,
+        "tcp.flags": 0.9106592535972595,
+        "tcp.checksum": 0.9094350934028625
+      }
+    }
+  ],
+  "pairwise_centroid_l2_distances": [
+    [
+      0.0,
+      2.4251250843551793,
+      1.5992189612742334,
+      2.5177886756992405,
+      2.006403513592549
+    ],
+    [
+      2.4251250843551793,
+      0.0,
+      1.652930668701361,
+      2.790199531876023,
+      2.0169146028216853
+    ],
+    [
+      1.5992189612742334,
+      1.652930668701361,
+      0.0,
+      2.1735367121963396,
+      1.07347882921374
+    ],
+    [
+      2.5177886756992405,
+      2.790199531876023,
+      2.1735367121963396,
+      0.0,
+      2.432094208380151
+    ],
+    [
+      2.006403513592549,
+      2.0169146028216853,
+      1.07347882921374,
+      2.432094208380151,
+      0.0
+    ]
+  ]
+}

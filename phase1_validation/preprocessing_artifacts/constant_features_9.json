@@ -1,0 +1,14 @@
+{
+  "constant_feature_count": 9,
+  "constant_features": [
+    "icmp.seq_le",
+    "icmp.transmit_timestamp",
+    "icmp.unused",
+    "http.content_length",
+    "http.response",
+    "http.tls_port",
+    "dns.qry.name.len",
+    "dns.qry.type",
+    "mqtt.msg_decoded_as"
+  ]
+}

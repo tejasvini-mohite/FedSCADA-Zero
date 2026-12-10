@@ -1,0 +1,24 @@
+{
+  "policy": "Numeric-only canonical 44-feature selection; all categorical/IP/URI/payload string columns excluded",
+  "excluded_non_numeric_or_identifier_columns": [
+    "frame.time",
+    "ip.src_host",
+    "ip.dst_host",
+    "arp.dst.proto_ipv4",
+    "arp.src.proto_ipv4",
+    "tcp.options",
+    "tcp.payload",
+    "mqtt.conack.flags",
+    "mqtt.msg",
+    "mqtt.protoname",
+    "mqtt.topic"
+  ],
+  "excluded_mixed_http_columns": [
+    "http.file_data",
+    "http.request.method",
+    "http.request.version",
+    "http.request.full_uri",
+    "http.request.uri.query",
+    "http.referer"
+  ]
+}

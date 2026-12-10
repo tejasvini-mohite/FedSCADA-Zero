@@ -1,0 +1,29 @@
+{
+  "experiment": "Genuine Non-IID Federated Learning - FedAvg",
+  "architecture": {
+    "input_features": 44,
+    "layers": [
+      44,
+      32,
+      16,
+      32,
+      44
+    ],
+    "trainable_parameters": 3964
+  },
+  "federated_settings": {
+    "algorithm": "FedAvg",
+    "num_clients": 5,
+    "communication_rounds": 30,
+    "local_epochs": 1,
+    "aggregation": "sample_count_weighted_average"
+  },
+  "training_settings": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 1024,
+    "loss": "mean_squared_error",
+    "random_seed": 42
+  },
+  "created_at": "2026-12-07T10:22:10.107087"
+}

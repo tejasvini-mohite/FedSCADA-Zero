@@ -1,0 +1,794 @@
+{
+    "experiment": "IID FedAvg",
+    "completed_round": 30,
+    "initial_validation_loss": 0.15035070478916168,
+    "rounds": [
+        {
+            "round": 1,
+            "client_training_losses": [
+                0.03435984626412392,
+                0.034330468624830246,
+                0.034392207860946655,
+                0.03432747349143028,
+                0.03428322821855545
+            ],
+            "mean_client_training_loss": 0.03433864489197731,
+            "weighted_client_training_loss": 0.03433864489197731,
+            "global_validation_loss": 0.0046912250109016895,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 36.69877427400024,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_001_global.keras"
+        },
+        {
+            "round": 2,
+            "client_training_losses": [
+                0.0018195065204054117,
+                0.0018101894529536366,
+                0.0018427822506055236,
+                0.001846472267061472,
+                0.0018413520883768797
+            ],
+            "mean_client_training_loss": 0.0018320605158805847,
+            "weighted_client_training_loss": 0.0018320605158805847,
+            "global_validation_loss": 0.000580250401981175,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 17.275675013999717,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_002_global.keras"
+        },
+        {
+            "round": 3,
+            "client_training_losses": [
+                0.0003782031126320362,
+                0.000383687176508829,
+                0.0003768242022488266,
+                0.00038814108120277524,
+                0.00038757422589696944
+            ],
+            "mean_client_training_loss": 0.0003828859596978873,
+            "weighted_client_training_loss": 0.0003828859596978873,
+            "global_validation_loss": 0.0002702107303775847,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 19.09306969299905,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_003_global.keras"
+        },
+        {
+            "round": 4,
+            "client_training_losses": [
+                0.00025559417554177344,
+                0.0002562050358392298,
+                0.0002553907106630504,
+                0.0002575491671450436,
+                0.00025822417228482664
+            ],
+            "mean_client_training_loss": 0.0002565926522947848,
+            "weighted_client_training_loss": 0.0002565926522947848,
+            "global_validation_loss": 0.00022106787946540862,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 19.101805928999966,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_004_global.keras"
+        },
+        {
+            "round": 5,
+            "client_training_losses": [
+                0.00021052506053820252,
+                0.0002073861105600372,
+                0.00020833795133512467,
+                0.0002101212739944458,
+                0.00021262760856188834
+            ],
+            "mean_client_training_loss": 0.00020979960099793972,
+            "weighted_client_training_loss": 0.00020979960099793972,
+            "global_validation_loss": 0.00017853957251645625,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 17.274176056000215,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_005_global.keras"
+        },
+        {
+            "round": 6,
+            "client_training_losses": [
+                0.00017487381410319358,
+                0.00017464280244894326,
+                0.000174405358848162,
+                0.00017601190484128892,
+                0.00017662723257672042
+            ],
+            "mean_client_training_loss": 0.00017531222256366162,
+            "weighted_client_training_loss": 0.00017531222256366162,
+            "global_validation_loss": 0.0001499868812970817,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 18.02009328799977,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_006_global.keras"
+        },
+        {
+            "round": 7,
+            "client_training_losses": [
+                0.0001465633831685409,
+                0.00014949585602153093,
+                0.00014818091585766524,
+                0.00014969568292144686,
+                0.00014919013483449817
+            ],
+            "mean_client_training_loss": 0.0001486251945607364,
+            "weighted_client_training_loss": 0.0001486251945607364,
+            "global_validation_loss": 0.00012764320126734674,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 20.79840405699906,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_007_global.keras"
+        },
+        {
+            "round": 8,
+            "client_training_losses": [
+                0.00012534430425148457,
+                0.00012643983063753694,
+                0.00012769615568686277,
+                0.00013109875726513565,
+                0.00012897099077235907
+            ],
+            "mean_client_training_loss": 0.0001279100077226758,
+            "weighted_client_training_loss": 0.0001279100077226758,
+            "global_validation_loss": 0.00010953579476336017,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 18.58050871299929,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_008_global.keras"
+        },
+        {
+            "round": 9,
+            "client_training_losses": [
+                0.00011090045154560357,
+                0.00010976944759022444,
+                0.0001105137198464945,
+                0.00011149518832098693,
+                0.00011305468069622293
+            ],
+            "mean_client_training_loss": 0.00011114669759990648,
+            "weighted_client_training_loss": 0.00011114669759990648,
+            "global_validation_loss": 9.440024587092921e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 18.587695776001055,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_009_global.keras"
+        },
+        {
+            "round": 10,
+            "client_training_losses": [
+                9.315425995737314e-05,
+                9.353099449072033e-05,
+                9.230853174813092e-05,
+                9.616283932700753e-05,
+                9.346893057227135e-05
+            ],
+            "mean_client_training_loss": 9.372511121910065e-05,
+            "weighted_client_training_loss": 9.372511121910065e-05,
+            "global_validation_loss": 7.636922964593396e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 18.968035067999153,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_010_global.keras"
+        },
+        {
+            "round": 11,
+            "client_training_losses": [
+                7.892911526141688e-05,
+                7.746178016532212e-05,
+                7.838501915102825e-05,
+                8.047319715842605e-05,
+                8.003249968169257e-05
+            ],
+            "mean_client_training_loss": 7.905632228357717e-05,
+            "weighted_client_training_loss": 7.905632228357717e-05,
+            "global_validation_loss": 6.364169530570507e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 20.899216219000664,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_011_global.keras"
+        },
+        {
+            "round": 12,
+            "client_training_losses": [
+                6.528638186864555e-05,
+                6.326572474790737e-05,
+                6.638481863774359e-05,
+                6.832143844803795e-05,
+                6.825022865086794e-05
+            ],
+            "mean_client_training_loss": 6.630171847064049e-05,
+            "weighted_client_training_loss": 6.630171847064049e-05,
+            "global_validation_loss": 5.458910163724795e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 21.152398200998505,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_012_global.keras"
+        },
+        {
+            "round": 13,
+            "client_training_losses": [
+                5.8923880715155974e-05,
+                5.7347930123796687e-05,
+                5.924955985392444e-05,
+                6.179793854244053e-05,
+                6.102387487771921e-05
+            ],
+            "mean_client_training_loss": 5.966863682260737e-05,
+            "weighted_client_training_loss": 5.966863682260737e-05,
+            "global_validation_loss": 4.9665875849314034e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 21.494264142000247,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_013_global.keras"
+        },
+        {
+            "round": 14,
+            "client_training_losses": [
+                5.5000327847665176e-05,
+                5.52387282368727e-05,
+                5.5501463066320866e-05,
+                5.9008503740187734e-05,
+                5.8343750424683094e-05
+            ],
+            "mean_client_training_loss": 5.661855466314592e-05,
+            "weighted_client_training_loss": 5.661855466314592e-05,
+            "global_validation_loss": 4.710005669039674e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 20.888837696000337,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_014_global.keras"
+        },
+        {
+            "round": 15,
+            "client_training_losses": [
+                5.517590034287423e-05,
+                5.187488568481058e-05,
+                5.370577491703443e-05,
+                5.59029467694927e-05,
+                5.493237767950632e-05
+            ],
+            "mean_client_training_loss": 5.4318377078743654e-05,
+            "weighted_client_training_loss": 5.4318377078743654e-05,
+            "global_validation_loss": 4.510762664722279e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 20.290054335000605,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_015_global.keras"
+        },
+        {
+            "round": 16,
+            "client_training_losses": [
+                4.9779780965764076e-05,
+                4.8844522098079324e-05,
+                4.9769772886065766e-05,
+                5.332650835043751e-05,
+                5.123073060531169e-05
+            ],
+            "mean_client_training_loss": 5.059026298113167e-05,
+            "weighted_client_training_loss": 5.059026298113167e-05,
+            "global_validation_loss": 4.3001193262171e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 21.806220303000373,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_016_global.keras"
+        },
+        {
+            "round": 17,
+            "client_training_losses": [
+                4.766571510117501e-05,
+                4.6420751459663734e-05,
+                4.791853643837385e-05,
+                5.074999717180617e-05,
+                4.9784935981733724e-05
+            ],
+            "mean_client_training_loss": 4.85079872305505e-05,
+            "weighted_client_training_loss": 4.85079872305505e-05,
+            "global_validation_loss": 4.132655885769054e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 20.648131755999202,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_017_global.keras"
+        },
+        {
+            "round": 18,
+            "client_training_losses": [
+                4.643835563911125e-05,
+                4.7196946979966015e-05,
+                4.770384111907333e-05,
+                4.942190571455285e-05,
+                4.949832509737462e-05
+            ],
+            "mean_client_training_loss": 4.8051874910015616e-05,
+            "weighted_client_training_loss": 4.8051874910015616e-05,
+            "global_validation_loss": 3.9981212466955185e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 21.52804346999983,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_018_global.keras"
+        },
+        {
+            "round": 19,
+            "client_training_losses": [
+                4.493689993978478e-05,
+                4.370450915303081e-05,
+                4.535764310276136e-05,
+                4.7713532694615424e-05,
+                4.760934825753793e-05
+            ],
+            "mean_client_training_loss": 4.586438662954606e-05,
+            "weighted_client_training_loss": 4.586438662954606e-05,
+            "global_validation_loss": 3.864711834467016e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 24.17781213499984,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_019_global.keras"
+        },
+        {
+            "round": 20,
+            "client_training_losses": [
+                4.414686918607913e-05,
+                4.3563602957874537e-05,
+                4.3751453631557524e-05,
+                4.617678132490255e-05,
+                4.5511460484704e-05
+            ],
+            "mean_client_training_loss": 4.4630033517023546e-05,
+            "weighted_client_training_loss": 4.4630033517023546e-05,
+            "global_validation_loss": 3.74128321709577e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 22.961257188999298,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_020_global.keras"
+        },
+        {
+            "round": 21,
+            "client_training_losses": [
+                4.234813241055235e-05,
+                4.090214497409761e-05,
+                4.20439537265338e-05,
+                4.377438744995743e-05,
+                4.33947061537765e-05
+            ],
+            "mean_client_training_loss": 4.249266494298354e-05,
+            "weighted_client_training_loss": 4.249266494298354e-05,
+            "global_validation_loss": 3.605851816246286e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 21.812856335000106,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_021_global.keras"
+        },
+        {
+            "round": 22,
+            "client_training_losses": [
+                4.133365655434318e-05,
+                4.028112016385421e-05,
+                4.1243594750994816e-05,
+                4.409080065670423e-05,
+                4.2947842302965e-05
+            ],
+            "mean_client_training_loss": 4.197940288577229e-05,
+            "weighted_client_training_loss": 4.197940288577229e-05,
+            "global_validation_loss": 3.4776378015521914e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 21.77796563299853,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_022_global.keras"
+        },
+        {
+            "round": 23,
+            "client_training_losses": [
+                4.032760625705123e-05,
+                3.933158950530924e-05,
+                4.0048449591267854e-05,
+                4.249091580277309e-05,
+                4.19575153500773e-05
+            ],
+            "mean_client_training_loss": 4.083121530129574e-05,
+            "weighted_client_training_loss": 4.083121530129574e-05,
+            "global_validation_loss": 3.3655254810582846e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 23.056827444999726,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_023_global.keras"
+        },
+        {
+            "round": 24,
+            "client_training_losses": [
+                3.989674223703332e-05,
+                3.820737038040534e-05,
+                3.8960100937401876e-05,
+                4.1672781662782654e-05,
+                4.0308925235876814e-05
+            ],
+            "mean_client_training_loss": 3.98091840907e-05,
+            "weighted_client_training_loss": 3.98091840907e-05,
+            "global_validation_loss": 3.239894431317225e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 23.190128455000377,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_024_global.keras"
+        },
+        {
+            "round": 25,
+            "client_training_losses": [
+                3.885847036144696e-05,
+                3.93194131902419e-05,
+                3.841361831291579e-05,
+                4.0478633309248835e-05,
+                4.01136239815969e-05
+            ],
+            "mean_client_training_loss": 3.943675183109008e-05,
+            "weighted_client_training_loss": 3.943675183109008e-05,
+            "global_validation_loss": 3.131546327495016e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 22.584378628000195,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_025_global.keras"
+        },
+        {
+            "round": 26,
+            "client_training_losses": [
+                3.566628220141865e-05,
+                3.5070326703134924e-05,
+                3.612692671595141e-05,
+                3.877861308865249e-05,
+                3.7239911762299016e-05
+            ],
+            "mean_client_training_loss": 3.65764120942913e-05,
+            "weighted_client_training_loss": 3.65764120942913e-05,
+            "global_validation_loss": 2.98952691082377e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 23.49870854599976,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_026_global.keras"
+        },
+        {
+            "round": 27,
+            "client_training_losses": [
+                3.683020258904435e-05,
+                3.641352304839529e-05,
+                3.65799423889257e-05,
+                3.7747366150142625e-05,
+                3.7943569623166695e-05
+            ],
+            "mean_client_training_loss": 3.710292075993493e-05,
+            "weighted_client_training_loss": 3.710292075993493e-05,
+            "global_validation_loss": 2.8721207854687236e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 22.39454931399996,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_027_global.keras"
+        },
+        {
+            "round": 28,
+            "client_training_losses": [
+                3.446455957600847e-05,
+                3.37463898176793e-05,
+                3.423797897994518e-05,
+                3.73804105038289e-05,
+                3.732607729034498e-05
+            ],
+            "mean_client_training_loss": 3.543108323356137e-05,
+            "weighted_client_training_loss": 3.543108323356137e-05,
+            "global_validation_loss": 2.7562849936657585e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 24.36995245199978,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_028_global.keras"
+        },
+        {
+            "round": 29,
+            "client_training_losses": [
+                3.1728104659123346e-05,
+                3.168005059706047e-05,
+                3.182002910762094e-05,
+                3.4801920264726505e-05,
+                3.315387948532589e-05
+            ],
+            "mean_client_training_loss": 3.263679682277143e-05,
+            "weighted_client_training_loss": 3.263679682277143e-05,
+            "global_validation_loss": 2.626148852868937e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 23.281134831999225,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_029_global.keras"
+        },
+        {
+            "round": 30,
+            "client_training_losses": [
+                3.482121610431932e-05,
+                3.39884172717575e-05,
+                3.458459832472727e-05,
+                3.610942076193169e-05,
+                3.629447382991202e-05
+            ],
+            "mean_client_training_loss": 3.5159625258529556e-05,
+            "weighted_client_training_loss": 3.5159625258529556e-05,
+            "global_validation_loss": 2.5095392629737034e-05,
+            "client_sample_counts": [
+                226190,
+                226190,
+                226190,
+                226190,
+                226190
+            ],
+            "total_training_records": 1130950,
+            "upload_bytes": 79280,
+            "download_bytes": 79280,
+            "total_communication_payload_bytes": 158560,
+            "duration_seconds": 23.973203962001207,
+            "checkpoint": "/content/drive/MyDrive/Federated Learning Project/models/federated_44/iid_fedavg_checkpoints/round_030_global.keras"
+        }
+    ],
+    "communication": {
+        "model_weight_payload_bytes_per_client": 15856,
+        "client_upload_bytes": 2378400,
+        "server_download_bytes": 2378400,
+        "total_payload_bytes": 4756800,
+        "protocol_overhead_included": false
+    }
+}

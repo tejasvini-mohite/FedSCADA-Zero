@@ -1,0 +1,267 @@
+"""
+Section 7: Live Attack Detection
+Executes real-time zero-day intrusion detection on uploaded 44-feature SCADA telemetry.
+Validates input schema, computes reconstruction MSE, evaluates calibrated threshold, and renders analytics.
+"""
+import io
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+from dashboard.config.app_config import (
+    MODEL_CONFIGS,
+    BENIGN_DEMO_PATH,
+    ATTACK_DEMO_PATH,
+    FEATURE_COLUMNS_44
+)
+from dashboard.config.theme import render_section_header, render_kpi
+from dashboard.data.model_loader import get_model, validate_input_csv
+from dashboard.visualizations.plots import (
+    plot_live_error_distribution,
+    plot_detection_donut,
+    plot_reconstruction_gauge
+)
+
+def render_live_detection_section():
+    """Renders the professional Live Attack Detection interface."""
+    render_section_header(
+        "Live Zero-Day Attack Detection Interface",
+        "Upload preprocessed 44-feature SCADA/IIoT telemetry for real-time Autoencoder reconstruction anomaly detection"
+    )
+
+    # Split-Screen Layout: Left Column (Model & Data Ingestion) vs. Right Column (Detection Analytics)
+    col_input, col_analytics = st.columns([1, 1.25], gap="large")
+
+    with col_input:
+        st.markdown(
+            """
+            <div class="cyber-card">
+                <h4 style="color: #00f5d4; margin-top: 0; font-size: 1.10rem;">1. Select Anomaly Detection Model</h4>
+            """,
+            unsafe_allow_html=True
+        )
+
+        selected_model_name = st.selectbox(
+            "Detection Model Architecture:",
+            options=list(MODEL_CONFIGS.keys()),
+            index=1,  # Default to IID FedAvg
+            help="Select the Autoencoder model to execute inference against."
+        )
+
+        cfg = MODEL_CONFIGS[selected_model_name]
+
+        st.markdown(
+            f"""
+            <div style="background: rgba(8, 16, 38, 0.85); padding: 12px 14px; border-radius: 8px; margin: 10px 0; border: 1px solid rgba(0, 245, 212, 0.30);">
+                <div style="font-size: 0.82rem; color: #94a3b8;">Active Model: <b style="color: #ffffff;">{cfg['name']}</b></div>
+                <div style="font-size: 0.82rem; color: #94a3b8; margin-top: 5px;">Calibrated Decision Threshold (τ):</div>
+                <div style="font-size: 1.35rem; font-weight: 800; color: #00f5d4; font-family: 'JetBrains Mono', monospace;">{cfg['threshold']:.16f}</div>
+                <div style="font-size: 0.74rem; color: #cbd5e1; margin-top: 4px;">Basis: {cfg['threshold_source']}</div>
+            </div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+        st.markdown(
+            """
+            <div class="cyber-card">
+                <h4 style="color: #3a86ff; margin-top: 0; font-size: 1.10rem;">2. Telemetry Ingestion (44-Feature Input)</h4>
+                <p style="color: #cbd5e1; font-size: 0.84rem; margin-bottom: 12px; line-height: 1.5;">
+                    The Autoencoder requires exactly <b>44 preprocessed numerical features</b> in canonical order. Direct identifiers or unnormalized raw formats are strictly rejected.
+                </p>
+            """,
+            unsafe_allow_html=True
+        )
+
+        # Quick Load Demonstration Buttons
+        st.markdown("<div style='font-size: 0.82rem; font-weight: 700; color: #ffffff; margin-bottom: 8px;'>Load Verified Demonstration Datasets:</div>", unsafe_allow_html=True)
+        btn_col1, btn_col2 = st.columns(2)
+
+        with btn_col1:
+            if st.button("🟢 Benign Telemetry", use_container_width=True, help="Load 500 samples from verified normal validation split"):
+                if BENIGN_DEMO_PATH.exists():
+                    st.session_state["active_demo_data"] = pd.read_csv(BENIGN_DEMO_PATH)
+                    st.session_state["active_demo_name"] = "benign_validation_demo.csv"
+                    st.session_state["active_demo_type"] = "Benign Validation Split (500 samples)"
+                else:
+                    st.error("Benign demonstration file not found.")
+
+        with btn_col2:
+            if st.button("🔴 Held-Out Attack", use_container_width=True, help="Load 500 samples of held-out zero-day attack traffic"):
+                if ATTACK_DEMO_PATH.exists():
+                    st.session_state["active_demo_data"] = pd.read_csv(ATTACK_DEMO_PATH)
+                    st.session_state["active_demo_name"] = "heldout_attack_demo.csv"
+                    st.session_state["active_demo_type"] = "Held-Out Zero-Day Attacks (500 samples)"
+                else:
+                    st.error("Attack demonstration file not found.")
+
+        st.markdown("<div style='margin: 12px 0 6px 0; font-size: 0.80rem; color: #94a3b8;'>Or upload a preprocessed CSV file:</div>", unsafe_allow_html=True)
+
+        # File Uploader
+        uploaded_file = st.file_uploader(
+            "Upload 44-Feature Preprocessed CSV:",
+            type=["csv"],
+            help="Upload a CSV file with exactly 44 preprocessed numerical features."
+        )
+
+        input_df = None
+        input_file_name = ""
+        input_source_desc = ""
+
+        if uploaded_file is not None:
+            try:
+                input_df = pd.read_csv(uploaded_file)
+                input_file_name = uploaded_file.name
+                input_source_desc = f"Custom Upload ({len(input_df):,} records)"
+            except Exception as e:
+                st.error(f"Error reading CSV file: {str(e)}")
+        elif "active_demo_data" in st.session_state and st.session_state["active_demo_data"] is not None:
+            input_df = st.session_state["active_demo_data"]
+            input_file_name = st.session_state.get("active_demo_name", "demonstration_sample.csv")
+            input_source_desc = st.session_state.get("active_demo_type", "Demonstration Dataset")
+
+        st.markdown("</div>", unsafe_allow_html=True)
+
+    with col_analytics:
+        if input_df is None:
+            st.markdown(
+                """
+                <div class="cyber-card" style="text-align: center; padding: 60px 20px;">
+                    <div style="font-size: 3.2rem; margin-bottom: 12px;">🛡️</div>
+                    <h3 style="color: #ffffff; margin: 0 0 10px 0; font-size: 1.30rem;">Awaiting Telemetry Ingestion</h3>
+                    <p style="color: #cbd5e1; font-size: 0.90rem; max-width: 420px; margin: 0 auto; line-height: 1.6;">
+                        Select <b>🟢 Benign Telemetry</b> or <b>🔴 Held-Out Attack</b> on the left, or upload a custom 44-feature preprocessed CSV to execute real-time intrusion detection.
+                    </p>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+        else:
+            # Validate input data against 44-feature schema
+            is_valid, err_msg, input_arr = validate_input_csv(input_df)
+
+            if not is_valid:
+                st.markdown(
+                    f"""
+                    <div class="cyber-alert danger">
+                        <h4 style="margin: 0 0 6px 0; color: #ff3366; font-size: 1.05rem;">Data Validation Failed</h4>
+                        <p style="margin: 0; white-space: pre-line; color: #ffe4e6; font-size: 0.88rem;">{err_msg}</p>
+                    </div>
+                    """,
+                    unsafe_allow_html=True
+                )
+            else:
+                # Validated successfully -> Execute Real-Time Model Inference
+                model = get_model(selected_model_name)
+                results = model.predict(input_arr)
+
+                # Batch Information Banner
+                st.markdown(
+                    f"""
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; background: rgba(8, 16, 38, 0.75); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(0, 245, 212, 0.30);">
+                        <div>
+                            <span style="color: #94a3b8; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;">Source File:</span>
+                            <b style="color: #ffffff; font-size: 0.88rem; margin-left: 6px;">{input_file_name}</b>
+                        </div>
+                        <div style="font-size: 0.82rem; color: #00f5d4; font-weight: 600;">
+                            {input_source_desc}
+                        </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True
+                )
+
+                # Summary KPI Row
+                k1, k2, k3, k4 = st.columns(4)
+                with k1:
+                    render_kpi("Inspected Records", f"{results['total_samples']:,}", "44 Flow Features", color="blue")
+                with k2:
+                    render_kpi("Normal / Benign", f"{results['normal_count']:,}", f"{100 - results['attack_rate_pct']:.1f}% Classified", color="green")
+                with k3:
+                    render_kpi("Anomalies / Attacks", f"{results['attack_count']:,}", f"{results['attack_rate_pct']:.1f}% Flagged", color="pink" if results['attack_count'] > 0 else "cyan")
+                with k4:
+                    render_kpi("Inference Speed", f"{results['latency_us_per_sample']:.2f} µs", "Per Flow Latency", color="cyan")
+
+                # Gauge & Donut Visuals
+                gauge_col, donut_col = st.columns([1.1, 1], gap="small")
+
+                with gauge_col:
+                    fig_gauge = plot_reconstruction_gauge(results["mean_mse"], results["threshold"])
+                    st.plotly_chart(fig_gauge, use_container_width=True)
+
+                with donut_col:
+                    fig_donut = plot_detection_donut(results["normal_count"], results["attack_count"])
+                    st.plotly_chart(fig_donut, use_container_width=True)
+
+                # Operational Verdict Card
+                if results["attack_count"] == 0:
+                    st.markdown(
+                        """
+                        <div class="cyber-alert success" style="margin-top: 5px;">
+                            <b>OPERATIONAL VERDICT: ALL TELEMETRY CLASSIFIED NORMAL</b><br>
+                            Reconstruction error (MSE) is strictly below decision threshold τ across all evaluated records.
+                        </div>
+                        """,
+                        unsafe_allow_html=True
+                    )
+                else:
+                    st.markdown(
+                        f"""
+                        <div class="cyber-alert danger" style="margin-top: 5px;">
+                            <b>DETECTION VERDICT: {results['attack_count']:,} ANOMALOUS FLOWS DETECTED ({results['attack_rate_pct']:.1f}%)</b><br>
+                            Reconstruction error exceeds calibrated decision threshold τ ({results['threshold']:.6e}). Flows deviate significantly from learned benign baseline.
+                        </div>
+                        """,
+                        unsafe_allow_html=True
+                    )
+
+                # Error Distribution Plot
+                fig_dist = plot_live_error_distribution(
+                    results["reconstruction_errors"],
+                    results["threshold"],
+                    results["is_attack"]
+                )
+                st.plotly_chart(fig_dist, use_container_width=True)
+
+    # Bottom Full-Width Results Table & Download Button
+    if input_df is not None and "results" in locals() and is_valid:
+        st.markdown("<hr style='border-color: rgba(58, 134, 255, 0.20); margin: 25px 0;'>", unsafe_allow_html=True)
+
+        res_df = pd.DataFrame({
+            "Record_Index": range(1, len(input_arr) + 1),
+            "Reconstruction_MSE": results["reconstruction_errors"],
+            "Decision_Threshold_τ": results["threshold"],
+            "Deviation_Ratio": results["reconstruction_errors"] / results["threshold"],
+            "Prediction": ["ANOMALOUS (ATTACK)" if x else "NORMAL (BENIGN)" for x in results["is_attack"]],
+        })
+
+        t_col1, t_col2 = st.columns([3, 1.2])
+        with t_col1:
+            st.markdown(f"### Record-Level Anomaly Predictions ({len(res_df):,} Flows)")
+            st.markdown(f"Displaying top 100 records for inspection:")
+        with t_col2:
+            export_df = input_df.copy()
+            export_df["Reconstruction_MSE"] = results["reconstruction_errors"]
+            export_df["Decision_Threshold"] = results["threshold"]
+            export_df["Anomaly_Prediction"] = results["predictions"]
+            export_df["Anomaly_Label"] = res_df["Prediction"]
+
+            csv_buffer = io.StringIO()
+            export_df.to_csv(csv_buffer, index=False)
+
+            st.download_button(
+                label="📥 Download Full Predictions CSV",
+                data=csv_buffer.getvalue(),
+                file_name=f"detection_results_{input_file_name}",
+                mime="text/csv",
+                use_container_width=True
+            )
+
+        formatted_res_df = res_df.head(100).copy()
+        formatted_res_df["Reconstruction_MSE"] = formatted_res_df["Reconstruction_MSE"].apply(lambda x: f"{x:.8f}")
+        formatted_res_df["Decision_Threshold_τ"] = formatted_res_df["Decision_Threshold_τ"].apply(lambda x: f"{x:.8f}")
+        formatted_res_df["Deviation_Ratio"] = formatted_res_df["Deviation_Ratio"].apply(lambda x: f"{x:.2f}×")
+
+        st.dataframe(formatted_res_df, use_container_width=True, hide_index=True)
